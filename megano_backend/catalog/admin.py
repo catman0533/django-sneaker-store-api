@@ -1,3 +1,23 @@
 from django.contrib import admin
+from .models import Product, Category, ProductImage  # Импортируем всё сразу
 
-# Register your models here.
+# 1. Настройка Inline (чтобы картинки редактировались прямо в карточке товара)
+class ProductImageInline(admin.TabularInline):
+    model = ProductImage
+    extra = 1
+
+# 2. Настройка админки для Product (Рекомендуемый способ)
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    # Колонки в списке товаров
+    # ВАЖНО: Убедитесь, что в модели Product есть метод count, иначе будет ошибка!
+    # Если 'count' — это не метод, просто удалите его из списка ниже.
+    list_display = ('id', 'title', 'price')
+
+    # Подключаем картинки внутрь товара
+    inlines = [ProductImageInline]
+
+# 3. Простая регистрация остальных моделей
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    pass

@@ -1,17 +1,68 @@
+from rest_framework import generics
+from rest_framework.pagination import PageNumberPagination
+from rest_framework.filters import OrderingFilter
+from django_filters.rest_framework import DjangoFilterBackend
+from django.utils import timezone
+from .models import Category, Product, Sale, Banner
+from .serializers import (
+    CategorySerializer, ProductSerializer,
+    SaleSerializer, BannerSerializer
+)
+from rest_framework.filters import OrderingFilter
+from .filters import ProductFilter # Ваш новый фильтр
+from .pagination import CatalogPagination
 
-from rest_framework.generics import ListAPIView
-from .models import Category, Product
-from .serializers import CategorySerializer, ProductSerializer
+# Пагинация для каталога
+#class StandardResultsSetPagination(PageNumberPagination):
+#    page_size = 10
+#    page_size_query_param = 'limit'
+#    max_page_size = 100
 
-class ProductListView(ListAPIView):
+# GET /categories
+class CategoryListView(generics.ListAPIView):
+    """Возвращает список категорий (обычно только родительские)"""
+    queryset = Category.objects.filter(parent__isnull=True)
+    serializer_class = CategorySerializer
+
+# GET /catalog
+class CatalogListView(generics.ListAPIView):
+    """Основной каталог с пагинацией, фильтрацией и сортировкой"""
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    pagination_class = CatalogPagination  # Ваша новая пагинация
+    filter_backends = [DjangoFilterBackend, OrderingFilter]
+    filterset_class = ProductFilter  # Подключаем кастомный фильтр
+    ordering_fields = ['price', 'rating', 'date', 'reviews']
+
+# GET /products/popular
+class PopularProductsView(generics.ListAPIView):
+    """Популярные товары (сортировка по высокому рейтингу)"""
     serializer_class = ProductSerializer
 
     def get_queryset(self):
-        label = self.kwargs.get('label')
-        if label:
-            return Product.objects.filter(label=label)
-        return Product.objects.all()
+        # Берем топ-8 товаров
+        return Product.objects.order_by('-rating')[:8]
 
-class CategoryListView(ListAPIView):
-    queryset = Category.objects.all()
-    serializer_class = CategorySerializer
+# GET /products/limited
+class LimitedProductsView(generics.ListAPIView):
+    """Лимитированные товары (например, остаток меньше 10)"""
+    serializer_class = ProductSerializer
+
+    def get_queryset(self):
+        return Product.objects.filter(count__lt=10, count__gt=0)[:8]
+
+# GET /sales
+class SalesListView(generics.ListAPIView):
+    """Список актуальных скидок"""
+    serializer_class = SaleSerializer
+
+    def get_queryset(self):
+        now = timezone.now().date()
+        # Фильтруем скидки, которые действуют сегодня
+        return Sale.objects.filter(date_from__lte=now, date_to__gte=now)
+
+# GET /banners
+class BannerListView(generics.ListAPIView):
+    """Список активных баннеров"""
+    queryset = Banner.objects.filter(is_active=True)
+    serializer_class = BannerSerializer
