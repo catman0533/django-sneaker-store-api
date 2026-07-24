@@ -23,6 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('frontend.urls')),
     path('api/', include('catalog.urls')),
+    path('api/', include('user_auth.urls')),
 ]
 # Это позволит Django "раздавать" картинки во время разработки
 if settings.DEBUG:
