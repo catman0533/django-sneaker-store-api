@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Product, Category, ProductImage  # Импортируем всё сразу
+from .models import Product, Category, ProductImage, Tag, Review, Sale, Banner  # Импортируем всё сразу
 
 # 1. Настройка Inline (чтобы картинки редактировались прямо в карточке товара)
 class ProductImageInline(admin.TabularInline):
@@ -21,3 +21,8 @@ class ProductAdmin(admin.ModelAdmin):
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     pass
+
+admin.site.register(Tag)
+admin.site.register(Review)
+admin.site.register(Sale)
+admin.site.register(Banner)
