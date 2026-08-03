@@ -24,6 +24,7 @@ urlpatterns = [
     path('', include('frontend.urls')),
     path('api/', include('catalog.urls')),
     path('api/', include('user_auth.urls')),
+    path('api/', include('basket.urls')),
 ]
 # Это позволит Django "раздавать" картинки во время разработки
 if settings.DEBUG:

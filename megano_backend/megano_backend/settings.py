@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django_filters',
     'catalog',
     'user_auth',
+    'basket',
 ]
 
 MIDDLEWARE = [
@@ -126,4 +127,5 @@ STATIC_URL = 'static/'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
+CORS_ALLOW_ALL_ORIGINS = True
 CSRF_TRUSTED_ORIGINS = ['http://127.0.0.1:8000', 'http://localhost:8000']

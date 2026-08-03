@@ -21,13 +21,7 @@ class SignInView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        try:
-            data = json.loads(request.body.decode("utf-8"))
-        except json.JSONDecodeError:
-            return Response(
-                {"error": "invalid json"},
-                status=status.HTTP_400_BAD_REQUEST
-            )
+        data = request.data
 
         username = data.get("username")
         password = data.get("password")
