@@ -20,9 +20,12 @@ class TagSerializer(serializers.ModelSerializer):
         fields = ['id', 'name']
 
 class ProductImageSerializer(serializers.ModelSerializer):
+    src = serializers.ImageField(source='image', use_url=True)
+
     class Meta:
         model = ProductImage
-        fields = ['image']
+        fields = ['src']
+
 
 class ProductSerializer(serializers.ModelSerializer):
     tags = TagSerializer(many=True, read_only=True)
