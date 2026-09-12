@@ -1,15 +1,14 @@
 from .models import Basket, BasketItem  # Добавили импорт Basket
 
 class BasketService:
+
     @staticmethod
     def get_basket(user, session):
-        """Всегда возвращает список словарей с одинаковой структурой"""
         if user.is_authenticated:
-            # ИСПРАВЛЕНО: используем basket__user для фильтрации через связь
-            items = BasketItem.objects.filter(basket__user=user)
-            return list(items.values('product_id', 'quantity'))
+            # Возвращаем QuerySet (объекты), а не .values()
+            return BasketItem.objects.filter(basket__user=user)
 
-        # Для гостя преобразуем словарь сессии в список
+        # Для гостя всё равно возвращаем список словарей
         basket_session = session.get('basket', {})
         return [
             {'product_id': p_id, 'quantity': qty}

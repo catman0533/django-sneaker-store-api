@@ -1,18 +1,35 @@
+
 from rest_framework import serializers
-from .models import Category, Product, Sale, Banner, Tag, ProductImage
+from .models import Category, Product, Sale, Banner, Tag, ProductImage, Review
+
+# --- 1. Сначала мелкие сериализаторы ---
 
 class SubCategorySerializer(serializers.ModelSerializer):
+    title = serializers.CharField(source='name')
+    image = serializers.SerializerMethodField()
+
     class Meta:
         model = Category
-        fields = ['id', 'name', 'icon']
+        fields = ['id', 'title', 'image']
+
+    def get_image(self, obj):
+        if obj.icon:
+            return {"src": obj.icon.url, "alt": "Image alt string"}
+        return None
 
 class CategorySerializer(serializers.ModelSerializer):
-    # Предполагается, что в модели Category есть related_name='subcategories' для поля parent
+    title = serializers.CharField(source='name')
+    image = serializers.SerializerMethodField()
     subcategories = SubCategorySerializer(many=True, read_only=True)
 
     class Meta:
         model = Category
-        fields = ['id', 'name', 'icon', 'subcategories']
+        fields = ['id', 'title', 'image', 'subcategories']
+
+    def get_image(self, obj):
+        if obj.icon:
+            return {"src": obj.icon.url, "alt": "Image alt string"}
+        return None
 
 class TagSerializer(serializers.ModelSerializer):
     class Meta:
@@ -21,32 +38,58 @@ class TagSerializer(serializers.ModelSerializer):
 
 class ProductImageSerializer(serializers.ModelSerializer):
     src = serializers.ImageField(source='image', use_url=True)
+    alt = serializers.SerializerMethodField()
 
     class Meta:
         model = ProductImage
-        fields = ['src']
+        fields = ['src', 'alt']
 
+    def get_alt(self, obj):
+        return "Image alt string"
+
+# --- 2. СЕРЕАЛИЗАТОР ОТЗЫВА (Должен быть выше ProductSerializer) ---
+
+class ReviewSerializer(serializers.ModelSerializer):
+    # Извлекаем данные из связанной модели User
+    author = serializers.CharField(source='user.username', read_only=True)
+    email = serializers.EmailField(source='user.email', read_only=True)
+
+    # Переименовываем поле rating в rate и created_at в date для соответствия вашему ТЗ
+    rate = serializers.IntegerField(source='rating')
+    date = serializers.DateTimeField(source='created_at', read_only=True)
+
+    class Meta:
+        model = Review
+        # Теперь поля точно соответствуют вашему запросу
+        fields = ['author', 'email', 'text', 'rate', 'date']
+
+
+# --- 3. СЕРЕАЛИЗАТОР ПРОДУКТА ---
 
 class ProductSerializer(serializers.ModelSerializer):
     tags = TagSerializer(many=True, read_only=True)
     images = ProductImageSerializer(many=True, read_only=True)
 
-    # Меняем название под требования фронтенда
-    freeDelivery = serializers.BooleanField(source='free_delivery', read_only=True)
+    # Вместо SerializerMethodField используем ReviewSerializer напрямую.
+    # Благодаря related_name='reviews' в модели Review, DRF сам поймет, как найти отзывы.
+    reviews = ReviewSerializer(many=True, read_only=True)
 
-    # Если в модели есть related_name для отзывов или метод, раскомментируйте:
-    # reviews = ReviewSerializer(many=True, read_only=True)
+    freeDelivery = serializers.BooleanField(source='free_delivery', read_only=True)
+    price = serializers.FloatField()
+    rating = serializers.FloatField()
 
     class Meta:
         model = Product
         fields = [
             'id', 'category', 'price', 'count', 'date', 'title',
-            'description', 'freeDelivery', 'images', 'tags', 'rating'
-            # 'reviews', # Добавьте сюда, если нужны отзывы
+            'description', 'freeDelivery', 'images', 'tags', 'rating', 'reviews'
         ]
 
+    # МЕТОД get_reviews УДАЛЕН, так как он больше не нужен и только мешал.
+
+# --- 4. Остальные сериализаторы ---
+
 class SaleSerializer(serializers.ModelSerializer):
-    # Данные товара, на который действует скидка
     price = serializers.DecimalField(max_digits=10, decimal_places=2, source='product.price')
     title = serializers.CharField(source='product.title')
     images = ProductImageSerializer(many=True, read_only=True, source='product.images')

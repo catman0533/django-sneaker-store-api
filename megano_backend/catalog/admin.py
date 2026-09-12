@@ -23,6 +23,15 @@ class CategoryAdmin(admin.ModelAdmin):
     pass
 
 admin.site.register(Tag)
-admin.site.register(Review)
+#admin.site.register(Review)
 admin.site.register(Sale)
 admin.site.register(Banner)
+
+from django.contrib import admin
+from .models import Review
+
+@admin.register(Review)
+class ReviewAdmin(admin.ModelAdmin):
+    list_display = ('product', 'user', 'rating', 'created_at') # Колонки в списке
+    list_filter = ('rating', 'product', 'created_at')         # Фильтры справа
+    search_fields = ('text', 'user__username', 'product__title') # Поиск

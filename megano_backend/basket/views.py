@@ -2,31 +2,78 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from .services import BasketService
+from .serializers import (
+    BasketItemSerializer,
+    BasketAddSerializer,
+    BasketDeleteSerializer
+)
+from django.shortcuts import render
 
-# Этот класс отвечает за GET (список) и POST (добавление)
 class BasketView(APIView):
 
     def get(self, request):
-        """Получить содержимое корзины"""
-        data = BasketService.get_basket(request.user, request.session)
-        return Response(data)
+        """
+        Получить текущее содержимое корзины.
+        Используется при загрузке страницы или обновлении корзины.
+        """
+        items = BasketService.get_basket(request.user, request.session)
+        serializer = BasketItemSerializer(items, many=True)
+        return Response(serializer.data)
 
     def post(self, request):
-        """Добавить товар в корзину"""
-        product_id = request.data.get('product_id')
-        quantity = request.data.get('quantity', 1)
+        """
+        Добавить товар в корзину.
+        После добавления возвращает ВЕСЬ обновленный список товаров.
+        """
+        # 1. Валидация входящих данных
+        serializer = BasketAddSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
 
-        if not product_id:
-            return Response({"error": "product_id is required"}, status=status.HTTP_400_BAD_REQUEST)
+        product_id = serializer.validated_data['product_id']
+        quantity = serializer.validated_data['quantity']
 
-        res = BasketService.add_item(request.user, request.session, product_id, quantity)
-        return Response(res, status=status.HTTP_201_CREATED)
+        # 2. Вызов сервиса для добавления товара
+        BasketService.add_item(request.user, request.session, product_id, quantity)
+
+        # 3. КЛЮЧЕВОЙ МОМЕНТ:
+        # Вместо возврата 'res' (одного товара), мы заново получаем ВСЮ корзину.
+        # Это заставит фронтенд обновить все цифры на экране.
+        updated_items = BasketService.get_basket(request.user, request.session)
+
+        # 4. Сериализуем весь обновленный список
+        serializer = BasketItemSerializer(updated_items, many=True)
+
+        # 5. Возвращаем обновленный список товаров целиком
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    def delete(self, request):
+        """
+        Удалить товар из корзины.
+        После удаления возвращает ВЕСЬ обновленный список товаров.
+        """
+        serializer = BasketDeleteSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        product_id = serializer.validated_data['product_id']
+
+        # 1. Удаление товара
+        BasketService.remove_item(request.user, request.session, product_id)
+
+        # 2. КЛЮЧЕВОЙ МОМЕНТ:
+        # Чтобы иконка корзины и список на экране уменьшились,
+        # фронтенд должен получить новый список без удаленного товара.
+        updated_items = BasketService.get_basket(request.user, request.session)
+        serializer = BasketItemSerializer(updated_items, many=True)
+
+        # Возвращаем 200 OK и обновленный список (вместо 204 No Content)
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
 
-# Этот класс отвечает только за DELETE (удаление конкретного товара)
-class BasketRemoveView(APIView):
+# Обычный Django View для рендеринга страницы корзины (HTML)
+def cart_page_view(request):
+    # Берем данные корзины через сервис
+    # ВАЖНО: убедитесь, что в BasketService.get_basket передается (request.user, request.session)
+    # или исправьте вызов ниже в зависимости от реализации вашего сервиса.
+    basket_items = BasketService.get_basket(request.user, request.session)
 
-    def delete(self, request, product_id):
-        """Удалить товар из корзины по его ID"""
-        res = BasketService.remove_item(request.user, request.session, product_id)
-        return Response(res, status=status.HTTP_200_OK)
+    return render(request, 'cart.html', {'items': basket_items})

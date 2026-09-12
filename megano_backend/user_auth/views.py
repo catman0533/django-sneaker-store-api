@@ -35,9 +35,13 @@ class SignInView(APIView):
         login(request, user)
 
         # 2. Сливаем гостевую корзину с корзиной пользователя
-        session_key = request.session.session_key
-        if session_key:
-            merge_guest_basket_to_user(user, session_key)
+        #session_key = request.session.session_key
+        #if session_key:
+            #merge_guest_basket_to_user(user, session_key)
+
+        #Вместо ключа строки провераяем саму сессия и передаем ее целиком
+        if request.session:
+            merge_guest_basket_to_user(user, request.session)
 
         return Response(
             {"message": "successful operation"},
