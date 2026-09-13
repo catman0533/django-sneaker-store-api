@@ -1,56 +1,79 @@
-from django.shortcuts import get_object_or_404
-from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.response import Response
 from rest_framework.views import APIView
-
-from catalog.models import Product
-from .models import BasketItem
+from rest_framework.response import Response
+from rest_framework import status
+from .services import BasketService
 from .serializers import (
+    BasketItemSerializer,
     BasketAddSerializer,
-    BasketDeleteSerializer,
-    BasketListSerializer,
+    BasketDeleteSerializer
 )
-
+from django.shortcuts import render
 
 class BasketView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        items = BasketItem.objects.filter(user=request.user).select_related('product')
-        serializer = BasketListSerializer({'items': items})
-        return Response(serializer.data, status=status.HTTP_200_OK)
+        """
+        Получить текущее содержимое корзины.
+        Используется при загрузке страницы или обновлении корзины.
+        """
+        items = BasketService.get_basket(request.user, request.session)
+        serializer = BasketItemSerializer(items, many=True)
+        return Response(serializer.data)
 
     def post(self, request):
+        """
+        Добавить товар в корзину.
+        После добавления возвращает ВЕСЬ обновленный список товаров.
+        """
+        # 1. Валидация входящих данных
         serializer = BasketAddSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        product = get_object_or_404(Product, id=serializer.validated_data['product_id'])
+        product_id = serializer.validated_data['product_id']
         quantity = serializer.validated_data['quantity']
 
-        item, created = BasketItem.objects.get_or_create(
-            user=request.user,
-            product=product,
-            defaults={'quantity': quantity}
-        )
+        # 2. Вызов сервиса для добавления товара
+        BasketService.add_item(request.user, request.session, product_id, quantity)
 
-        if not created:
-            item.quantity += quantity
-            item.save()
+        # 3. КЛЮЧЕВОЙ МОМЕНТ:
+        # Вместо возврата 'res' (одного товара), мы заново получаем ВСЮ корзину.
+        # Это заставит фронтенд обновить все цифры на экране.
+        updated_items = BasketService.get_basket(request.user, request.session)
 
-        return Response({'detail': 'Товар добавлен в корзину'}, status=status.HTTP_200_OK)
+        # 4. Сериализуем весь обновленный список
+        serializer = BasketItemSerializer(updated_items, many=True)
+
+        # 5. Возвращаем обновленный список товаров целиком
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
 
     def delete(self, request):
+        """
+        Удалить товар из корзины.
+        После удаления возвращает ВЕСЬ обновленный список товаров.
+        """
         serializer = BasketDeleteSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        item = BasketItem.objects.filter(
-            user=request.user,
-            product_id=serializer.validated_data['product_id']
-        ).first()
+        product_id = serializer.validated_data['product_id']
 
-        if item is None:
-            return Response({'detail': 'Товар не найден в корзине'}, status=status.HTTP_404_NOT_FOUND)
+        # 1. Удаление товара
+        BasketService.remove_item(request.user, request.session, product_id)
 
-        item.delete()
-        return Response({'detail': 'Товар удалён из корзины'}, status=status.HTTP_200_OK)
+        # 2. КЛЮЧЕВОЙ МОМЕНТ:
+        # Чтобы иконка корзины и список на экране уменьшились,
+        # фронтенд должен получить новый список без удаленного товара.
+        updated_items = BasketService.get_basket(request.user, request.session)
+        serializer = BasketItemSerializer(updated_items, many=True)
+
+        # Возвращаем 200 OK и обновленный список (вместо 204 No Content)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+# Обычный Django View для рендеринга страницы корзины (HTML)
+def cart_page_view(request):
+    # Берем данные корзины через сервис
+    # ВАЖНО: убедитесь, что в BasketService.get_basket передается (request.user, request.session)
+    # или исправьте вызов ниже в зависимости от реализации вашего сервиса.
+    basket_items = BasketService.get_basket(request.user, request.session)
+
+    return render(request, 'cart.html', {'items': basket_items})

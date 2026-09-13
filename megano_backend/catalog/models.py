@@ -2,6 +2,8 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator, MaxValueValidator
+#from .models import Product
+
 
 class Category(models.Model):
     name = models.CharField(max_length=100, default='')
@@ -62,20 +64,24 @@ class ProductImage(models.Model):
     def __str__(self):
         return f"Изображение для {self.product.title}"
 
+#from django.db import models
+#from django.contrib.auth.models import User
+#from .models import Product  # Убедись, что Product импортируется правильно
+
 class Review(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='reviews', verbose_name='Товар')
-    author = models.CharField(max_length=150, verbose_name='Автор')
-    email = models.EmailField(verbose_name='Email')
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='reviews')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews')
     text = models.TextField(verbose_name='Текст отзыва')
-    rate = models.IntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)], verbose_name='Оценка')
-    date = models.DateTimeField(auto_now_add=True, verbose_name='Дата')
+    rating = models.PositiveSmallIntegerField(verbose_name='Оценка') # Число от 1 до 5
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
 
     class Meta:
         verbose_name = 'Отзыв'
         verbose_name_plural = 'Отзывы'
 
     def __str__(self):
-        return f"Отзыв от {self.author} на {self.product.title}"
+        return f'{self.user.username} -> {self.product.title}'
+
 
 class Sale(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='sales', verbose_name='Товар')

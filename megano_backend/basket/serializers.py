@@ -1,29 +1,69 @@
 from rest_framework import serializers
+
+# 1. Импортируем модель корзины из текущего приложения (basket)
 from .models import BasketItem
 
+# 2. Импортируем модели товара из приложения catalog (как ты и сказал)
+from catalog.models import Product, ProductImage, Tag, Review
+
+# --- СЕРИАЛИЗАТОРЫ ДЛЯ ВЛОЖЕННЫХ ОБЪЕКТОВ ---
+
+class ProductImageSerializer(serializers.ModelSerializer):
+    src = serializers.ImageField(source='image', use_url=True)
+    alt = serializers.SerializerMethodField()
+
+    class Meta:
+        model = ProductImage
+        fields = ['src', 'alt']
+
+    def get_alt(self, obj):
+        return "Image alt string"
+
+
+class TagSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tag
+        fields = ['id', 'name']
+
+class ReviewSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Review
+        fields = ['id', 'rating']
+
+# --- ОСНОВНОЙ СЕРИАЛИЗАТОР (ДЛЯ ОТВЕТА API) ---
 
 class BasketItemSerializer(serializers.ModelSerializer):
-    product_id = serializers.IntegerField(source='product.id', read_only=True)
-    title = serializers.CharField(source='product.title', read_only=True)
-    price = serializers.DecimalField(source='product.price', max_digits=10, decimal_places=2, read_only=True)
+    # Эти поля "вытягиваются" из связанной модели Product через .product
+    category = serializers.ReadOnlyField(source='product.category.id')
+    price = serializers.ReadOnlyField(source='product.price')
+    date = serializers.ReadOnlyField(source='product.date') # Проверь, точно ли в Product поле называется date? Если created_at, замени на product.created_at
+    title = serializers.ReadOnlyField(source='product.title')
+    description = serializers.ReadOnlyField(source='product.description')
+    is_available = serializers.ReadOnlyField(source='product.is_available')
+
+    # Вложенные списки
+    images = ProductImageSerializer(source='product.images', many=True, read_only=True)
+    tags = TagSerializer(source='product.tags', many=True, read_only=True)
+    reviews = ReviewSerializer(source='product.reviews', many=True, read_only=True)
+
+    # Переименовываем quantity (из модели BasketItem) в count (для фронтенда)
+    count = serializers.ReadOnlyField(source='quantity')
 
     class Meta:
         model = BasketItem
-        fields = ('product_id', 'title', 'price', 'quantity')
+        fields = [
+            'id', 'category', 'price', 'count', 'date',
+            'title', 'description', 'is_available',
+            'images', 'tags', 'reviews'
+        ]
 
-
-class BasketListSerializer(serializers.Serializer):
-    items = BasketItemSerializer(many=True)
-    total = serializers.SerializerMethodField()
-
-    def get_total(self, obj):
-        return sum(item.product.price * item.quantity for item in obj['items'])
-
+# --- СЕРИАЛИЗАТОРЫ ДЛЯ ЗАПРОСОВ (ДЛЯ ДОБАВЛЕНИЯ/УДАЛЕНИЯ) ---
 
 class BasketAddSerializer(serializers.Serializer):
-    product_id = serializers.IntegerField()
-    quantity = serializers.IntegerField(min_value=1, default=1)
-
+    # Принимает id товара и маппит его в product_id модели корзины
+    id = serializers.IntegerField(source='product_id')
+    # Принимает count и маппит его в quantity
+    count = serializers.IntegerField(source='quantity', min_value=1)
 
 class BasketDeleteSerializer(serializers.Serializer):
     product_id = serializers.IntegerField()

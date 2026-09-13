@@ -1,6 +1,6 @@
 from rest_framework import generics
 from rest_framework.pagination import PageNumberPagination
-from rest_framework.filters import OrderingFilter
+#from rest_framework.filters import OrderingFilter
 from django_filters.rest_framework import DjangoFilterBackend
 from django.utils import timezone
 from .models import Category, Product, Sale, Banner
@@ -66,3 +66,36 @@ class BannerListView(generics.ListAPIView):
     """Список активных баннеров"""
     queryset = Banner.objects.filter(is_active=True)
     serializer_class = BannerSerializer
+
+# GET /products/<int:pk>/
+class ProductDetailView(generics.RetrieveAPIView):
+    """Возвращает детальную информацию об одном конкретном товаре"""
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+
+from rest_framework import viewsets, permissions
+from .models import Review
+from .serializers import ReviewSerializer
+
+class ReviewViewSet(viewsets.ModelViewSet):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+
+    # Разрешаем всем смотреть отзывы, но только авторизованным — создавать/редактировать
+    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+
+    #def perform_create(self, serializer):
+        # Когда создается отзыв, автоматически привязываем текущего юзера
+        #serializer.save(user=self.request.user)
+
+    def perform_create(self, serializer):
+        # 1. Вытаскиваем id продукта из параметров URL (из <int:product_id>)
+        product_id = self.kwargs.get('product_id')
+
+        # 2. Сохраняем, передавая и пользователя, и id продукта
+        serializer.save(
+            user=self.request.user,
+            product_id=product_id
+        )
+

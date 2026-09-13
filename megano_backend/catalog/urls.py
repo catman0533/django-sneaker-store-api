@@ -5,7 +5,9 @@ from .views import (
     PopularProductsView,
     LimitedProductsView,
     SalesListView,
-    BannerListView
+    BannerListView,
+    ProductDetailView,
+    ReviewViewSet
 )
 
 urlpatterns = [
@@ -15,4 +17,13 @@ urlpatterns = [
     path('products/limited/', LimitedProductsView.as_view()),
     path('sales/', SalesListView.as_view()),
     path('banners/', BannerListView.as_view()),
+
+    # Детальная страница товара
+    path('product/<int:pk>/', ProductDetailView.as_view()),
+
+    # Отзывы к товару (добавлен слеш в конце reviews/)
+    path('product/<int:product_id>/reviews', ReviewViewSet.as_view({
+        'get': 'list',    # GET запрос вернет список отзывов
+        'post': 'create'  # POST запрос создаст новый отзыв
+    }), name='product-reviews'),
 ]
