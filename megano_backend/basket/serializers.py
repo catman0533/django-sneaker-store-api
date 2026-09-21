@@ -33,6 +33,9 @@ class ReviewSerializer(serializers.ModelSerializer):
 # --- ОСНОВНОЙ СЕРИАЛИЗАТОР (ДЛЯ ОТВЕТА API) ---
 
 class BasketItemSerializer(serializers.ModelSerializer):
+    #добавляем эту строку
+    id = serializers.ReadOnlyField(source='product.id')
+
     # Эти поля "вытягиваются" из связанной модели Product через .product
     category = serializers.ReadOnlyField(source='product.category.id')
     price = serializers.ReadOnlyField(source='product.price')
@@ -66,4 +69,5 @@ class BasketAddSerializer(serializers.Serializer):
     count = serializers.IntegerField(source='quantity', min_value=1)
 
 class BasketDeleteSerializer(serializers.Serializer):
-    product_id = serializers.IntegerField()
+    id = serializers.IntegerField(source='product.id')
+

@@ -54,18 +54,25 @@ class BasketView(APIView):
         serializer = BasketDeleteSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        product_id = serializer.validated_data['product_id']
+        #product_id = serializer.validated_data['id']
+        product_id = request.data.get('id')
 
-        # 1. Удаление товара
-        BasketService.remove_item(request.user, request.session, product_id)
+        # Получаем количество, которое нужно вычесть (если фронтенд его передает)
+        count = request.data.get('count')
+
+        # 1. Удаление товара (ИСПРАВЛЕНО: добавлено BasketService.)
+        BasketService.remove_item(request.user, request.session, product_id, count)
 
         # 2. КЛЮЧЕВОЙ МОМЕНТ:
         # Чтобы иконка корзины и список на экране уменьшились,
-        # фронтенд должен получить новый список без удаленного товара.
+        # фронтенд должен получить новый список.
         updated_items = BasketService.get_basket(request.user, request.session)
+
+        # Обратите внимание: имя сериализатора может отличаться в вашем коде
+        # (BasketSerializer или BasketItemSerializer). Используйте тот, что был у вас на строке 66.
         serializer = BasketItemSerializer(updated_items, many=True)
 
-        # Возвращаем 200 OK и обновленный список (вместо 204 No Content)
+        # Возвращаем 200 OK и обновленный список
         return Response(serializer.data, status=status.HTTP_200_OK)
 
 
