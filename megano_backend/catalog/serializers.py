@@ -73,7 +73,8 @@ class ProductSerializer(serializers.ModelSerializer):
     # Вместо SerializerMethodField используем ReviewSerializer напрямую.
     # Благодаря related_name='reviews' в модели Review, DRF сам поймет, как найти отзывы.
     reviews = ReviewSerializer(many=True, read_only=True)
-
+    #Указываем DRF брать данные из f_d, но отдавать как fullDescription
+    fullDescription = serializers.CharField(source='full_description', read_only=True)
     freeDelivery = serializers.BooleanField(source='free_delivery', read_only=True)
     price = serializers.FloatField()
     rating = serializers.FloatField()
@@ -82,7 +83,7 @@ class ProductSerializer(serializers.ModelSerializer):
         model = Product
         fields = [
             'id', 'category', 'price', 'count', 'date', 'title',
-            'description', 'freeDelivery', 'images', 'tags', 'rating', 'reviews'
+            'description', 'fullDescription', 'freeDelivery', 'images', 'tags', 'rating', 'reviews'
         ]
 
     # МЕТОД get_reviews УДАЛЕН, так как он больше не нужен и только мешал.
