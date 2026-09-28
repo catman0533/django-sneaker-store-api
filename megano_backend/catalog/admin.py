@@ -9,13 +9,18 @@ class ProductImageInline(admin.TabularInline):
 # 2. Настройка админки для Product (Рекомендуемый способ)
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    # Колонки в списке товаров
-    # ВАЖНО: Убедитесь, что в модели Product есть метод count, иначе будет ошибка!
-    # Если 'count' — это не метод, просто удалите его из списка ниже.
-    list_display = ('id', 'title', 'price')
 
+    list_display = ('id', 'title', 'price', 'category', 'count', 'description', 'get_tags')
     # Подключаем картинки внутрь товара
     inlines = [ProductImageInline]
+
+    # Оптимизация запросов к БД для ManyToMany поля
+    def get_queryset(self, request):
+        return super().get_queryset(request).prefetch_related('tags')
+
+    @admin.display(description='Теги')
+    def get_tags(self, obj):
+        return ", ".join([tag.name for tag in obj.tags.all()])
 
 # 3. Простая регистрация остальных моделей
 @admin.register(Category)
