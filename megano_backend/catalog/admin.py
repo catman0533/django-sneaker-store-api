@@ -27,7 +27,7 @@ class ProductAdmin(admin.ModelAdmin):
 class CategoryAdmin(admin.ModelAdmin):
     pass
 
-admin.site.register(Tag)
+#admin.site.register(Tag)
 #admin.site.register(Review)
 admin.site.register(Sale)
 admin.site.register(Banner)
