@@ -11,7 +11,8 @@ from .serializers import OrderSerializer
 
 class OrderListView(APIView):
     def get(self, request):
-        orders = Order.objects.all()
+        # Оптимизация запросов к БД
+        orders = Order.objects.prefetch_related('orderproduct_set')
         serializer = OrderSerializer(orders, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
