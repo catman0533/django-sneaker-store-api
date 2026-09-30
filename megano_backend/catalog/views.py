@@ -27,7 +27,8 @@ class CategoryListView(generics.ListAPIView):
 # GET /catalog
 class CatalogListView(generics.ListAPIView):
     """Основной каталог с пагинацией, фильтрацией и сортировкой"""
-    queryset = Product.objects.all()
+    # Достаем товары вместе с картинками за 2 SQL-запроса вместо десятков
+    queryset = Product.objects.prefetch_related('images', 'tags').all()
     serializer_class = ProductSerializer
     pagination_class = CatalogPagination  # Ваша новая пагинация
     filter_backends = [DjangoFilterBackend, OrderingFilter]
