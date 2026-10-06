@@ -1,13 +1,10 @@
-from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework import status
+from rest_framework.views import APIView
 
-from rest_framework import status
-from django.shortcuts import get_object_or_404
-
-from .models import Order, OrderProduct
 from catalog.models import Product
+from .models import OrderProduct
 from .serializers import OrderSerializer
+
 
 class OrderListView(APIView):
     def get(self, request):
@@ -35,6 +32,7 @@ class OrderListView(APIView):
 
         return Response({"orderId": order.id}, status=status.HTTP_200_OK)
 
+
 class OrderDetailView(APIView):
     def get(self, request, id):
         order = get_object_or_404(Order, id=id)
@@ -46,7 +44,7 @@ class OrderDetailView(APIView):
         # Убрано partial=True, чтобы сериализатор требовал все обязательные поля
         serializer = OrderSerializer(order, data=request.data)
 
-        #if serializer.is_valid():
+        # if serializer.is_valid():
         #    serializer.save()
         #    return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -54,7 +52,6 @@ class OrderDetailView(APIView):
             serializer.save()
             # Добавляем orderId в ответ
             return Response({"orderId": order.id}, status=status.HTTP_200_OK)
-
 
         # Получаем список проблемных/отсутствующих полей
         missing_fields = list(serializer.errors.keys())
@@ -64,11 +61,13 @@ class OrderDetailView(APIView):
             status=status.HTTP_400_BAD_REQUEST
         )
 
-#from rest_framework.views import APIView
-#from rest_framework.response import Response
+
+# from rest_framework.views import APIView
+# from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
 from .models import Order
+
 
 class Payment(APIView):
     def post(self, request, id):

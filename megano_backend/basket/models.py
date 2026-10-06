@@ -1,6 +1,8 @@
-from django.db import models
 from django.conf import settings
+from django.db import models
+
 from catalog.models import Product
+
 
 class Basket(models.Model):
     user = models.ForeignKey(
@@ -13,6 +15,7 @@ class Basket(models.Model):
 
     def __str__(self):
         return f"Basket {self.id}"
+
 
 class BasketItem(models.Model):
     basket = models.ForeignKey(Basket, on_delete=models.CASCADE, related_name='items')

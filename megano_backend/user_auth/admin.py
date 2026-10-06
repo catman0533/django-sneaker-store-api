@@ -1,7 +1,7 @@
-#from django.contrib import admin
-#from catalog.models import User
+# from django.contrib import admin
+# from catalog.models import User
 
 
-#@admin.register(User)
-#class UserAdmin(admin.ModelAdmin):
+# @admin.register(User)
+# class UserAdmin(admin.ModelAdmin):
 #    list_display = ("id", "email", "username")

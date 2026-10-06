@@ -1,19 +1,21 @@
-from rest_framework import generics
-from rest_framework.pagination import PageNumberPagination
-#from rest_framework.filters import OrderingFilter
-from django_filters.rest_framework import DjangoFilterBackend
 from django.utils import timezone
+# from rest_framework.filters import OrderingFilter
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework import generics
+from rest_framework.filters import OrderingFilter
+from rest_framework.pagination import PageNumberPagination
+
+from .filters import ProductFilter  # Ваш новый фильтр
 from .models import Category, Product, Sale, Banner
+from .pagination import CatalogPagination
 from .serializers import (
     CategorySerializer, ProductSerializer,
     SaleSerializer, BannerSerializer
 )
-from rest_framework.filters import OrderingFilter
-from .filters import ProductFilter # Ваш новый фильтр
-from .pagination import CatalogPagination
+
 
 # Пагинация для каталога
-#class StandardResultsSetPagination(PageNumberPagination):
+# class StandardResultsSetPagination(PageNumberPagination):
 #    page_size = 10
 #    page_size_query_param = 'limit'
 #    max_page_size = 100
@@ -23,6 +25,7 @@ class CategoryListView(generics.ListAPIView):
     """Возвращает список категорий (обычно только родительские)"""
     queryset = Category.objects.filter(parent__isnull=True)
     serializer_class = CategorySerializer
+
 
 # GET /catalog
 class CatalogListView(generics.ListAPIView):
@@ -35,6 +38,7 @@ class CatalogListView(generics.ListAPIView):
     filterset_class = ProductFilter  # Подключаем кастомный фильтр
     ordering_fields = ['price', 'rating', 'date', 'reviews']
 
+
 # GET /products/popular
 class PopularProductsView(generics.ListAPIView):
     """Популярные товары (сортировка по высокому рейтингу)"""
@@ -44,6 +48,7 @@ class PopularProductsView(generics.ListAPIView):
         # Берем топ-8 товаров
         return Product.objects.order_by('-rating')[:8]
 
+
 # GET /products/limited
 class LimitedProductsView(generics.ListAPIView):
     """Лимитированные товары (например, остаток меньше 10)"""
@@ -51,6 +56,7 @@ class LimitedProductsView(generics.ListAPIView):
 
     def get_queryset(self):
         return Product.objects.filter(count__lt=10, count__gt=0)[:8]
+
 
 # GET /sales
 class SalesListView(generics.ListAPIView):
@@ -62,11 +68,13 @@ class SalesListView(generics.ListAPIView):
         # Фильтруем скидки, которые действуют сегодня
         return Sale.objects.filter(date_from__lte=now, date_to__gte=now)
 
+
 # GET /banners
 class BannerListView(generics.ListAPIView):
     """Список активных баннеров"""
     queryset = Banner.objects.filter(is_active=True)
     serializer_class = BannerSerializer
+
 
 # GET /products/<int:pk>/
 class ProductDetailView(generics.RetrieveAPIView):
@@ -79,6 +87,7 @@ from rest_framework import viewsets, permissions
 from .models import Review
 from .serializers import ReviewSerializer
 
+
 class ReviewViewSet(viewsets.ModelViewSet):
     queryset = Review.objects.all()
     serializer_class = ReviewSerializer
@@ -86,9 +95,9 @@ class ReviewViewSet(viewsets.ModelViewSet):
     # Разрешаем всем смотреть отзывы, но только авторизованным — создавать/редактировать
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
 
-    #def perform_create(self, serializer):
-        # Когда создается отзыв, автоматически привязываем текущего юзера
-        #serializer.save(user=self.request.user)
+    # def perform_create(self, serializer):
+    # Когда создается отзыв, автоматически привязываем текущего юзера
+    # serializer.save(user=self.request.user)
 
     def perform_create(self, serializer):
         # 1. Вытаскиваем id продукта из параметров URL (из <int:product_id>)
@@ -99,4 +108,3 @@ class ReviewViewSet(viewsets.ModelViewSet):
             user=self.request.user,
             product_id=product_id
         )
-

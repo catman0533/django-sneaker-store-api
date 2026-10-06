@@ -1,6 +1,7 @@
-
 from rest_framework import serializers
+
 from .models import Category, Product, Sale, Banner, Tag, ProductImage, Review
+
 
 # --- 1. Сначала мелкие сериализаторы ---
 
@@ -17,6 +18,7 @@ class SubCategorySerializer(serializers.ModelSerializer):
             return {"src": obj.icon.url, "alt": "Image alt string"}
         return None
 
+
 class CategorySerializer(serializers.ModelSerializer):
     title = serializers.CharField(source='name')
     image = serializers.SerializerMethodField()
@@ -31,10 +33,12 @@ class CategorySerializer(serializers.ModelSerializer):
             return {"src": obj.icon.url, "alt": "Image alt string"}
         return None
 
+
 class TagSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tag
         fields = ['id', 'name']
+
 
 class ProductImageSerializer(serializers.ModelSerializer):
     src = serializers.ImageField(source='image', use_url=True)
@@ -46,6 +50,7 @@ class ProductImageSerializer(serializers.ModelSerializer):
 
     def get_alt(self, obj):
         return "Image alt string"
+
 
 # --- 2. СЕРЕАЛИЗАТОР ОТЗЫВА (Должен быть выше ProductSerializer) ---
 
@@ -73,7 +78,7 @@ class ProductSerializer(serializers.ModelSerializer):
     # Вместо SerializerMethodField используем ReviewSerializer напрямую.
     # Благодаря related_name='reviews' в модели Review, DRF сам поймет, как найти отзывы.
     reviews = ReviewSerializer(many=True, read_only=True)
-    #Указываем DRF брать данные из f_d, но отдавать как fullDescription
+    # Указываем DRF брать данные из f_d, но отдавать как fullDescription
     fullDescription = serializers.CharField(source='full_description', read_only=True)
     freeDelivery = serializers.BooleanField(source='free_delivery', read_only=True)
     price = serializers.FloatField()
@@ -88,6 +93,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
     # МЕТОД get_reviews УДАЛЕН, так как он больше не нужен и только мешал.
 
+
 # --- 4. Остальные сериализаторы ---
 
 class SaleSerializer(serializers.ModelSerializer):
@@ -98,6 +104,7 @@ class SaleSerializer(serializers.ModelSerializer):
     class Meta:
         model = Sale
         fields = ['id', 'price', 'sale_price', 'date_from', 'date_to', 'title', 'images']
+
 
 class BannerSerializer(serializers.ModelSerializer):
     class Meta:

@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -26,7 +25,9 @@ class Migration(migrations.Migration):
                 ('city', models.CharField(blank=True, max_length=100, null=True)),
                 ('address', models.TextField(blank=True, null=True)),
                 ('total_cost', models.DecimalField(decimal_places=2, default=0.0, max_digits=10)),
-                ('status', models.CharField(choices=[('accepted', 'Accepted'), ('delivery', 'Delivery'), ('completed', 'Completed')], default='accepted', max_length=20)),
+                ('status', models.CharField(
+                    choices=[('accepted', 'Accepted'), ('delivery', 'Delivery'), ('completed', 'Completed')],
+                    default='accepted', max_length=20)),
             ],
         ),
         migrations.CreateModel(

@@ -1,6 +1,6 @@
-
 import factory
 from faker import Faker
+
 from .models import Category, Product
 
 # Инициализируем Faker для использования внутри функций (lazy_attribute)
@@ -8,6 +8,7 @@ fake = Faker(['ru_RU'])
 
 # 1. Задаем список нужных категорий
 CATEGORY_NAMES = ['Электроника', 'Телевизоры', 'Телефоны', 'Ноутбуки']
+
 
 class CategoryFactory(factory.django.DjangoModelFactory):
     class Meta:
@@ -19,6 +20,7 @@ class CategoryFactory(factory.django.DjangoModelFactory):
     title = factory.Iterator(CATEGORY_NAMES)
     image = factory.LazyAttribute(lambda _: {"src": "url", "alt": "img"})
     subcategories = factory.LazyAttribute(lambda _: [{"id": 1, "title": "Sub"}])
+
 
 class ProductFactory(factory.django.DjangoModelFactory):
     class Meta:

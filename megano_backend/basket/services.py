@@ -1,14 +1,14 @@
-from .models import Basket, BasketItem
 from catalog.models import Product
+from .models import Basket, BasketItem
 
 
 class BasketService:
-    #Сервис управления корзиной. Поддерживает два хранилища: БД (для авторизованных)
-    #и сессию (для гостей
+    # Сервис управления корзиной. Поддерживает два хранилища: БД (для авторизованных)
+    # и сессию (для гостей
 
     @staticmethod
     def get_basket(user, session):
-        #Возвращает список товаров в корзин
+        # Возвращает список товаров в корзин
         if user.is_authenticated:
             return BasketItem.objects.filter(
                 basket__user=user
@@ -26,9 +26,7 @@ class BasketService:
 
         # Получаем все продукты из БД одним запросом по списку ID из сесси
         product_ids = [int(p_id) for p_id in basket_session.keys()]
-        
-        
-        
+
         products = Product.objects.filter(
             id__in=product_ids
         ).select_related(
@@ -52,7 +50,7 @@ class BasketService:
 
     @staticmethod
     def add_item(user, session, product_id, quantity):
-        #Добавляет товар в корзину или увеличивает его количество, если он уже там есть
+        # Добавляет товар в корзину или увеличивает его количество, если он уже там есть
         product_id = int(product_id)
         quantity = int(quantity)
 
@@ -82,7 +80,7 @@ class BasketService:
 
     @staticmethod
     def remove_item(user, session, product_id, count=None):
-        #Удаляет товар целиком или уменьшает его количество (если передан параметр count)
+        # Удаляет товар целиком или уменьшает его количество (если передан параметр count)
         product_id = int(product_id)
         if count is not None:
             count = int(count)
@@ -116,7 +114,7 @@ class BasketService:
 
 # Функция вынесена ИЗ класса, чтобы импорты работали корректно
 def merge_guest_basket_to_user(user, session):
-    #Переносит товары из сессии в БД. Вызывается при логине/ренистрации
+    # Переносит товары из сессии в БД. Вызывается при логине/ренистрации
     guest_basket = session.get('basket', {})
     if not guest_basket:
         return

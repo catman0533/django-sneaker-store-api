@@ -1,13 +1,15 @@
 import json
+
 from django.contrib.auth import authenticate, login, logout, get_user_model
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 # ВНИМАНИЕ: Замените 'your_app.utils' на реальный путь до вашей функции слияния корзины
 from basket.services import merge_guest_basket_to_user
 
 User = get_user_model()
+
 
 def parse_frontend_data(request):
     """

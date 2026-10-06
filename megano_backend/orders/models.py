@@ -1,4 +1,5 @@
 from django.db import models
+
 # Предполагаем, что у вас есть приложение catalog с моделью Product
 from catalog.models import Product
 
@@ -40,4 +41,3 @@ class OrderProduct(models.Model):
         # Безопасный вывод, если у продукта еще нет тайтла в базе
         product_title = self.product.title if hasattr(self.product, 'title') else "Product"
         return f"{self.count} x {product_title} in Order #{self.order.id}"
-

@@ -1,930 +1,930 @@
 [
-{
-  "model": "admin.logentry",
-  "pk": 1,
-  "fields": {
-    "action_time": "2026-09-14T10:14:20.405Z",
-    "user": 1,
-    "content_type": 8,
-    "object_id": "1",
-    "object_repr": "обувь",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}]"
+  {
+    "model": "admin.logentry",
+    "pk": 1,
+    "fields": {
+      "action_time": "2026-09-14T10:14:20.405Z",
+      "user": 1,
+      "content_type": 8,
+      "object_id": "1",
+      "object_repr": "обувь",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 2,
+    "fields": {
+      "action_time": "2026-09-14T10:15:41.954Z",
+      "user": 1,
+      "content_type": 8,
+      "object_id": "2",
+      "object_repr": "Спортивная обувь",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 3,
+    "fields": {
+      "action_time": "2026-09-14T10:16:26.358Z",
+      "user": 1,
+      "content_type": 8,
+      "object_id": "2",
+      "object_repr": "Спортивная обувь",
+      "action_flag": 2,
+      "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u043a\\u043e\\u043d\\u043a\\u0430\"]}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 4,
+    "fields": {
+      "action_time": "2026-09-14T10:18:59.704Z",
+      "user": 1,
+      "content_type": 9,
+      "object_id": "1",
+      "object_repr": "nike",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f nike\"}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 5,
+    "fields": {
+      "action_time": "2026-09-14T10:21:52.699Z",
+      "user": 1,
+      "content_type": 9,
+      "object_id": "2",
+      "object_repr": "reebok",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f reebok\"}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 6,
+    "fields": {
+      "action_time": "2026-09-14T10:22:33.500Z",
+      "user": 1,
+      "content_type": 9,
+      "object_id": "3",
+      "object_repr": "pu",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 7,
+    "fields": {
+      "action_time": "2026-09-14T10:23:24.112Z",
+      "user": 1,
+      "content_type": 9,
+      "object_id": "3",
+      "object_repr": "puma",
+      "action_flag": 2,
+      "change_message": "[{\"changed\": {\"fields\": [\"\\u041d\\u0430\\u0437\\u0432\\u0430\\u043d\\u0438\\u0435\", \"\\u0420\\u0435\\u0439\\u0442\\u0438\\u043d\\u0433\"]}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f puma\"}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 8,
+    "fields": {
+      "action_time": "2026-09-14T10:25:08.442Z",
+      "user": 1,
+      "content_type": 9,
+      "object_id": "4",
+      "object_repr": "soucony",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f soucony\"}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 9,
+    "fields": {
+      "action_time": "2026-09-14T10:26:19.961Z",
+      "user": 1,
+      "content_type": 9,
+      "object_id": "5",
+      "object_repr": "new balance",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f new balance\"}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 10,
+    "fields": {
+      "action_time": "2026-09-17T16:27:28.058Z",
+      "user": 1,
+      "content_type": 14,
+      "object_id": "1",
+      "object_repr": "Basket 1",
+      "action_flag": 3,
+      "change_message": ""
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 11,
+    "fields": {
+      "action_time": "2026-09-17T19:43:29.623Z",
+      "user": 1,
+      "content_type": 14,
+      "object_id": "2",
+      "object_repr": "Basket 2",
+      "action_flag": 3,
+      "change_message": ""
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 12,
+    "fields": {
+      "action_time": "2026-09-20T08:49:32.892Z",
+      "user": 1,
+      "content_type": 16,
+      "object_id": "7",
+      "object_repr": "Order #7 by Васильев Юрий",
+      "action_flag": 3,
+      "change_message": ""
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 13,
+    "fields": {
+      "action_time": "2026-09-20T08:49:32.892Z",
+      "user": 1,
+      "content_type": 16,
+      "object_id": "6",
+      "object_repr": "Order #6 by Anonymous",
+      "action_flag": 3,
+      "change_message": ""
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 14,
+    "fields": {
+      "action_time": "2026-09-20T08:49:32.892Z",
+      "user": 1,
+      "content_type": 16,
+      "object_id": "5",
+      "object_repr": "Order #5 by Anonymous",
+      "action_flag": 3,
+      "change_message": ""
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 15,
+    "fields": {
+      "action_time": "2026-09-20T08:49:32.892Z",
+      "user": 1,
+      "content_type": 16,
+      "object_id": "4",
+      "object_repr": "Order #4 by Васильев Юрий",
+      "action_flag": 3,
+      "change_message": ""
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 16,
+    "fields": {
+      "action_time": "2026-09-20T08:49:32.892Z",
+      "user": 1,
+      "content_type": 16,
+      "object_id": "3",
+      "object_repr": "Order #3 by Anonymous",
+      "action_flag": 3,
+      "change_message": ""
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 17,
+    "fields": {
+      "action_time": "2026-09-20T08:49:32.892Z",
+      "user": 1,
+      "content_type": 16,
+      "object_id": "2",
+      "object_repr": "Order #2 by Anonymous",
+      "action_flag": 3,
+      "change_message": ""
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 18,
+    "fields": {
+      "action_time": "2026-09-20T08:49:32.892Z",
+      "user": 1,
+      "content_type": 16,
+      "object_id": "1",
+      "object_repr": "Order #1 by Anonymous",
+      "action_flag": 3,
+      "change_message": ""
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 19,
+    "fields": {
+      "action_time": "2026-09-26T16:13:14.536Z",
+      "user": 1,
+      "content_type": 13,
+      "object_id": "1",
+      "object_repr": "аммортизация",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 20,
+    "fields": {
+      "action_time": "2026-09-26T16:13:40.802Z",
+      "user": 1,
+      "content_type": 13,
+      "object_id": "2",
+      "object_repr": "легкий вес",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 21,
+    "fields": {
+      "action_time": "2026-09-26T16:14:36.811Z",
+      "user": 1,
+      "content_type": 13,
+      "object_id": "3",
+      "object_repr": "дышащяя  сетка",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 22,
+    "fields": {
+      "action_time": "2026-09-26T16:16:49.800Z",
+      "user": 1,
+      "content_type": 9,
+      "object_id": "1",
+      "object_repr": "nike",
+      "action_flag": 2,
+      "change_message": "[{\"changed\": {\"fields\": [\"\\u0422\\u0435\\u0433\\u0438\"]}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 23,
+    "fields": {
+      "action_time": "2026-09-27T07:15:24.384Z",
+      "user": 1,
+      "content_type": 9,
+      "object_id": "1",
+      "object_repr": "nike",
+      "action_flag": 2,
+      "change_message": "[{\"changed\": {\"fields\": [\"\\u041a\\u0440\\u0430\\u0442\\u043a\\u043e\\u0435 \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\", \"\\u041f\\u043e\\u043b\\u043d\\u043e\\u0435 \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\"]}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 24,
+    "fields": {
+      "action_time": "2026-09-27T07:41:21.586Z",
+      "user": 1,
+      "content_type": 9,
+      "object_id": "4",
+      "object_repr": "soucony",
+      "action_flag": 2,
+      "change_message": "[{\"changed\": {\"fields\": [\"\\u041a\\u0440\\u0430\\u0442\\u043a\\u043e\\u0435 \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\", \"\\u041f\\u043e\\u043b\\u043d\\u043e\\u0435 \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\", \"\\u0422\\u0435\\u0433\\u0438\"]}}]"
+    }
+  },
+  {
+    "model": "admin.logentry",
+    "pk": 25,
+    "fields": {
+      "action_time": "2026-10-01T17:52:06.456Z",
+      "user": 1,
+      "content_type": 12,
+      "object_id": "1",
+      "object_repr": "Скидка на nike&quot",
+      "action_flag": 1,
+      "change_message": "[{\"added\": {}}]"
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$5RJLU62ep2v5LSjIBNQ9qx$IIB1IowiKSiIP31/Z4ZkiGFjG2PIkViTkd+5icYlkeo=",
+      "last_login": "2026-10-01T17:47:53.947Z",
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-09-14T07:45:42.377Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$zbAFuxBTqp6Ttm0XR44Re2$tOCyjGlOR1ZvTg+aWVrRsm9z8WxHjsrJIjZve/Hng2E=",
+      "last_login": "2026-09-20T16:56:43.868Z",
+      "is_superuser": false,
+      "username": "ivan123",
+      "first_name": "Иван",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-09-20T16:36:21.694Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$lyyRQUU15YCBfYhDqhvxvc$N5ArN6nombICrnXZYzyD9fN17clHzxgJAW78B9AUunU=",
+      "last_login": "2026-09-20T17:00:32.858Z",
+      "is_superuser": false,
+      "username": "anton123",
+      "first_name": "Антон",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-09-20T17:00:30.904Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+      "name": "обувь",
+      "slug": "shoes",
+      "icon": "categories/icons/sample-city-park-400x300.jpg",
+      "parent": null
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+      "name": "Спортивная обувь",
+      "slug": "sport-shoes",
+      "icon": "categories/icons/sample-city-park-400x300_leKKQjE.jpg",
+      "parent": 1
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 1,
+    "fields": {
+      "name": "аммортизация"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 2,
+    "fields": {
+      "name": "легкий вес"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 3,
+    "fields": {
+      "name": "дышащяя  сетка"
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 1,
+    "fields": {
+      "category": 2,
+      "price": "100.00",
+      "count": 150,
+      "date": "2026-09-14T10:18:59.668Z",
+      "title": "nike",
+      "description": "Легендарыные кроссовки для бега  и активного образа жизни с технологией амортизации Air",
+      "full_description": "Кроссовки сочетают в  себе культовый дизайт и передовые технологии. Идеально подходят для интесивных трнировок.",
+      "free_delivery": false,
+      "rating": "5.00",
+      "tags": [
+        1
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+      "category": 2,
+      "price": "80.00",
+      "count": 80,
+      "date": "2026-09-14T10:21:52.657Z",
+      "title": "reebok",
+      "description": "Хорошие кроссовки",
+      "full_description": "",
+      "free_delivery": false,
+      "rating": "5.00",
+      "tags": []
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+      "category": 2,
+      "price": "120.00",
+      "count": 120,
+      "date": "2026-09-14T10:22:33.476Z",
+      "title": "puma",
+      "description": "",
+      "full_description": "",
+      "free_delivery": false,
+      "rating": "4.50",
+      "tags": []
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+      "category": 2,
+      "price": "50.00",
+      "count": 9,
+      "date": "2026-09-14T10:25:08.380Z",
+      "title": "soucony",
+      "description": "Премиальные беговыве кроссовки",
+      "full_description": "Обувь от культового бегового бренда. Уникальная технологичная подошва распределяет нагрузку на стопу, предотвращея усталость.",
+      "free_delivery": false,
+      "rating": "5.00",
+      "tags": [
+        2
+      ]
+    }
+  },
+  {
+    "model": "catalog.product",
+    "pk": 5,
+    "fields": {
+      "category": 2,
+      "price": "25.00",
+      "count": 5,
+      "date": "2026-09-14T10:26:19.903Z",
+      "title": "new balance",
+      "description": "",
+      "full_description": "",
+      "free_delivery": false,
+      "rating": "4.00",
+      "tags": []
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 1,
+    "fields": {
+      "product": 1,
+      "image": "products/nike_b9DeBGz.jpg"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 2,
+    "fields": {
+      "product": 2,
+      "image": "products/reebok.jpg"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 3,
+    "fields": {
+      "product": 3,
+      "image": "products/puma_9sjsfEY.jpeg"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 4,
+    "fields": {
+      "product": 4,
+      "image": "products/soucony.jpg"
+    }
+  },
+  {
+    "model": "catalog.productimage",
+    "pk": 5,
+    "fields": {
+      "product": 5,
+      "image": "products/new_balance.jpg"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 1,
+    "fields": {
+      "product": 4,
+      "user": 1,
+      "text": "Отличные кроссовки , рекомендую , беру второй раз",
+      "rating": 5,
+      "created_at": "2026-09-14T10:30:45.498Z"
+    }
+  },
+  {
+    "model": "catalog.review",
+    "pk": 2,
+    "fields": {
+      "product": 1,
+      "user": 1,
+      "text": "Очень удобные кроссовки, использую для бега в парке , всем рекомендую",
+      "rating": 5,
+      "created_at": "2026-09-27T07:02:31.576Z"
+    }
+  },
+  {
+    "model": "catalog.sale",
+    "pk": 1,
+    "fields": {
+      "product": 1,
+      "sale_price": "70.00",
+      "date_from": "2026-10-01",
+      "date_to": "2027-02-01"
+    }
+  },
+  {
+    "model": "basket.basket",
+    "pk": 3,
+    "fields": {
+      "user": 1,
+      "session_key": null
+    }
+  },
+  {
+    "model": "basket.basket",
+    "pk": 4,
+    "fields": {
+      "user": 3,
+      "session_key": null
+    }
+  },
+  {
+    "model": "basket.basketitem",
+    "pk": 16,
+    "fields": {
+      "basket": 4,
+      "product": 4,
+      "quantity": 1
+    }
+  },
+  {
+    "model": "basket.basketitem",
+    "pk": 19,
+    "fields": {
+      "basket": 3,
+      "product": 3,
+      "quantity": 2
+    }
+  },
+  {
+    "model": "basket.basketitem",
+    "pk": 22,
+    "fields": {
+      "basket": 3,
+      "product": 1,
+      "quantity": 2
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 8,
+    "fields": {
+      "created_at": "2026-09-20T16:00:06.071Z",
+      "full_name": null,
+      "email": null,
+      "phone": null,
+      "delivery_type": null,
+      "payment_type": null,
+      "city": null,
+      "address": null,
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 9,
+    "fields": {
+      "created_at": "2026-09-20T16:35:16.112Z",
+      "full_name": null,
+      "email": null,
+      "phone": null,
+      "delivery_type": null,
+      "payment_type": null,
+      "city": null,
+      "address": null,
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 10,
+    "fields": {
+      "created_at": "2026-09-20T16:59:18.559Z",
+      "full_name": null,
+      "email": null,
+      "phone": null,
+      "delivery_type": null,
+      "payment_type": null,
+      "city": null,
+      "address": null,
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 11,
+    "fields": {
+      "created_at": "2026-09-21T06:59:56.252Z",
+      "full_name": "Иванов Антон",
+      "email": "catman0533@gmail.com",
+      "phone": "+7 965 331 41 86",
+      "delivery_type": "ordinary",
+      "payment_type": "online",
+      "city": "Москва",
+      "address": "ул Липецкая д4 к1 кв 102",
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 12,
+    "fields": {
+      "created_at": "2026-09-21T10:54:14.656Z",
+      "full_name": null,
+      "email": null,
+      "phone": null,
+      "delivery_type": null,
+      "payment_type": null,
+      "city": null,
+      "address": null,
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 13,
+    "fields": {
+      "created_at": "2026-09-21T10:58:43.453Z",
+      "full_name": null,
+      "email": null,
+      "phone": null,
+      "delivery_type": null,
+      "payment_type": null,
+      "city": null,
+      "address": null,
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 14,
+    "fields": {
+      "created_at": "2026-09-21T11:01:49.143Z",
+      "full_name": "Иванов Антон",
+      "email": "catman0533@gmail.com",
+      "phone": "+7 965 331 41 86",
+      "delivery_type": "ordinary",
+      "payment_type": "online",
+      "city": "Москва",
+      "address": "ул Липецкая д4 к1 кв 102",
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 15,
+    "fields": {
+      "created_at": "2026-09-21T11:22:35.436Z",
+      "full_name": null,
+      "email": null,
+      "phone": null,
+      "delivery_type": null,
+      "payment_type": null,
+      "city": null,
+      "address": null,
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 16,
+    "fields": {
+      "created_at": "2026-09-29T17:19:32.997Z",
+      "full_name": "Васильев Юрий",
+      "email": "catman0533@gmail.com",
+      "phone": "+7 965 331 41 86",
+      "delivery_type": "ordinary",
+      "payment_type": "online",
+      "city": "Москва",
+      "address": "ул Липецкая д4 к1 кв102",
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 17,
+    "fields": {
+      "created_at": "2026-09-29T18:35:48.171Z",
+      "full_name": "Васильев Юрий",
+      "email": "catman0533@gmail.com",
+      "phone": "+7 965 331 41 86",
+      "delivery_type": "ordinary",
+      "payment_type": "online",
+      "city": "Москва",
+      "address": "ул Липецкая д4 к1 кв102",
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 18,
+    "fields": {
+      "created_at": "2026-09-30T17:16:53.705Z",
+      "full_name": "Васильев Юрий",
+      "email": "catman0533@gmail.com",
+      "phone": "+7 965 331 41 86",
+      "delivery_type": "ordinary",
+      "payment_type": "online",
+      "city": "Москва",
+      "address": "ул Липецкая д4 к1 кв 102",
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.order",
+    "pk": 19,
+    "fields": {
+      "created_at": "2026-09-30T18:07:04.710Z",
+      "full_name": "Васильев Юрий",
+      "email": "catman0533@gmail.com",
+      "phone": "+7 965 331 41 86",
+      "delivery_type": "ordinary",
+      "payment_type": "online",
+      "city": "Москва",
+      "address": "ул Липецкая д4 к1 кв 102",
+      "total_cost": "0.00",
+      "status": "accepted"
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 13,
+    "fields": {
+      "order": 8,
+      "product": 1,
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 14,
+    "fields": {
+      "order": 9,
+      "product": 4,
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 15,
+    "fields": {
+      "order": 10,
+      "product": 2,
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 16,
+    "fields": {
+      "order": 11,
+      "product": 2,
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 17,
+    "fields": {
+      "order": 12,
+      "product": 4,
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 18,
+    "fields": {
+      "order": 13,
+      "product": 4,
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 19,
+    "fields": {
+      "order": 14,
+      "product": 4,
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 20,
+    "fields": {
+      "order": 15,
+      "product": 4,
+      "count": 1
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 21,
+    "fields": {
+      "order": 16,
+      "product": 4,
+      "count": 2
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 22,
+    "fields": {
+      "order": 17,
+      "product": 1,
+      "count": 2
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 23,
+    "fields": {
+      "order": 18,
+      "product": 1,
+      "count": 2
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 24,
+    "fields": {
+      "order": 19,
+      "product": 3,
+      "count": 2
+    }
+  },
+  {
+    "model": "orders.orderproduct",
+    "pk": 25,
+    "fields": {
+      "order": 19,
+      "product": 1,
+      "count": 2
+    }
   }
-},
-{
-  "model": "admin.logentry",
-  "pk": 2,
-  "fields": {
-    "action_time": "2026-09-14T10:15:41.954Z",
-    "user": 1,
-    "content_type": 8,
-    "object_id": "2",
-    "object_repr": "Спортивная обувь",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 3,
-  "fields": {
-    "action_time": "2026-09-14T10:16:26.358Z",
-    "user": 1,
-    "content_type": 8,
-    "object_id": "2",
-    "object_repr": "Спортивная обувь",
-    "action_flag": 2,
-    "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u043a\\u043e\\u043d\\u043a\\u0430\"]}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 4,
-  "fields": {
-    "action_time": "2026-09-14T10:18:59.704Z",
-    "user": 1,
-    "content_type": 9,
-    "object_id": "1",
-    "object_repr": "nike",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f nike\"}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 5,
-  "fields": {
-    "action_time": "2026-09-14T10:21:52.699Z",
-    "user": 1,
-    "content_type": 9,
-    "object_id": "2",
-    "object_repr": "reebok",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f reebok\"}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 6,
-  "fields": {
-    "action_time": "2026-09-14T10:22:33.500Z",
-    "user": 1,
-    "content_type": 9,
-    "object_id": "3",
-    "object_repr": "pu",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 7,
-  "fields": {
-    "action_time": "2026-09-14T10:23:24.112Z",
-    "user": 1,
-    "content_type": 9,
-    "object_id": "3",
-    "object_repr": "puma",
-    "action_flag": 2,
-    "change_message": "[{\"changed\": {\"fields\": [\"\\u041d\\u0430\\u0437\\u0432\\u0430\\u043d\\u0438\\u0435\", \"\\u0420\\u0435\\u0439\\u0442\\u0438\\u043d\\u0433\"]}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f puma\"}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 8,
-  "fields": {
-    "action_time": "2026-09-14T10:25:08.442Z",
-    "user": 1,
-    "content_type": 9,
-    "object_id": "4",
-    "object_repr": "soucony",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f soucony\"}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 9,
-  "fields": {
-    "action_time": "2026-09-14T10:26:19.961Z",
-    "user": 1,
-    "content_type": 9,
-    "object_id": "5",
-    "object_repr": "new balance",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"object\": \"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435 \\u0434\\u043b\\u044f new balance\"}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 10,
-  "fields": {
-    "action_time": "2026-09-17T16:27:28.058Z",
-    "user": 1,
-    "content_type": 14,
-    "object_id": "1",
-    "object_repr": "Basket 1",
-    "action_flag": 3,
-    "change_message": ""
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 11,
-  "fields": {
-    "action_time": "2026-09-17T19:43:29.623Z",
-    "user": 1,
-    "content_type": 14,
-    "object_id": "2",
-    "object_repr": "Basket 2",
-    "action_flag": 3,
-    "change_message": ""
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 12,
-  "fields": {
-    "action_time": "2026-09-20T08:49:32.892Z",
-    "user": 1,
-    "content_type": 16,
-    "object_id": "7",
-    "object_repr": "Order #7 by Васильев Юрий",
-    "action_flag": 3,
-    "change_message": ""
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 13,
-  "fields": {
-    "action_time": "2026-09-20T08:49:32.892Z",
-    "user": 1,
-    "content_type": 16,
-    "object_id": "6",
-    "object_repr": "Order #6 by Anonymous",
-    "action_flag": 3,
-    "change_message": ""
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 14,
-  "fields": {
-    "action_time": "2026-09-20T08:49:32.892Z",
-    "user": 1,
-    "content_type": 16,
-    "object_id": "5",
-    "object_repr": "Order #5 by Anonymous",
-    "action_flag": 3,
-    "change_message": ""
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 15,
-  "fields": {
-    "action_time": "2026-09-20T08:49:32.892Z",
-    "user": 1,
-    "content_type": 16,
-    "object_id": "4",
-    "object_repr": "Order #4 by Васильев Юрий",
-    "action_flag": 3,
-    "change_message": ""
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 16,
-  "fields": {
-    "action_time": "2026-09-20T08:49:32.892Z",
-    "user": 1,
-    "content_type": 16,
-    "object_id": "3",
-    "object_repr": "Order #3 by Anonymous",
-    "action_flag": 3,
-    "change_message": ""
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 17,
-  "fields": {
-    "action_time": "2026-09-20T08:49:32.892Z",
-    "user": 1,
-    "content_type": 16,
-    "object_id": "2",
-    "object_repr": "Order #2 by Anonymous",
-    "action_flag": 3,
-    "change_message": ""
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 18,
-  "fields": {
-    "action_time": "2026-09-20T08:49:32.892Z",
-    "user": 1,
-    "content_type": 16,
-    "object_id": "1",
-    "object_repr": "Order #1 by Anonymous",
-    "action_flag": 3,
-    "change_message": ""
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 19,
-  "fields": {
-    "action_time": "2026-09-26T16:13:14.536Z",
-    "user": 1,
-    "content_type": 13,
-    "object_id": "1",
-    "object_repr": "аммортизация",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 20,
-  "fields": {
-    "action_time": "2026-09-26T16:13:40.802Z",
-    "user": 1,
-    "content_type": 13,
-    "object_id": "2",
-    "object_repr": "легкий вес",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 21,
-  "fields": {
-    "action_time": "2026-09-26T16:14:36.811Z",
-    "user": 1,
-    "content_type": 13,
-    "object_id": "3",
-    "object_repr": "дышащяя  сетка",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 22,
-  "fields": {
-    "action_time": "2026-09-26T16:16:49.800Z",
-    "user": 1,
-    "content_type": 9,
-    "object_id": "1",
-    "object_repr": "nike",
-    "action_flag": 2,
-    "change_message": "[{\"changed\": {\"fields\": [\"\\u0422\\u0435\\u0433\\u0438\"]}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 23,
-  "fields": {
-    "action_time": "2026-09-27T07:15:24.384Z",
-    "user": 1,
-    "content_type": 9,
-    "object_id": "1",
-    "object_repr": "nike",
-    "action_flag": 2,
-    "change_message": "[{\"changed\": {\"fields\": [\"\\u041a\\u0440\\u0430\\u0442\\u043a\\u043e\\u0435 \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\", \"\\u041f\\u043e\\u043b\\u043d\\u043e\\u0435 \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\"]}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 24,
-  "fields": {
-    "action_time": "2026-09-27T07:41:21.586Z",
-    "user": 1,
-    "content_type": 9,
-    "object_id": "4",
-    "object_repr": "soucony",
-    "action_flag": 2,
-    "change_message": "[{\"changed\": {\"fields\": [\"\\u041a\\u0440\\u0430\\u0442\\u043a\\u043e\\u0435 \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\", \"\\u041f\\u043e\\u043b\\u043d\\u043e\\u0435 \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435\", \"\\u0422\\u0435\\u0433\\u0438\"]}}]"
-  }
-},
-{
-  "model": "admin.logentry",
-  "pk": 25,
-  "fields": {
-    "action_time": "2026-10-01T17:52:06.456Z",
-    "user": 1,
-    "content_type": 12,
-    "object_id": "1",
-    "object_repr": "Скидка на nike&quot",
-    "action_flag": 1,
-    "change_message": "[{\"added\": {}}]"
-  }
-},
-{
-  "model": "auth.user",
-  "pk": 1,
-  "fields": {
-    "password": "pbkdf2_sha256$1200000$5RJLU62ep2v5LSjIBNQ9qx$IIB1IowiKSiIP31/Z4ZkiGFjG2PIkViTkd+5icYlkeo=",
-    "last_login": "2026-10-01T17:47:53.947Z",
-    "is_superuser": true,
-    "username": "admin",
-    "first_name": "",
-    "last_name": "",
-    "email": "",
-    "is_staff": true,
-    "is_active": true,
-    "date_joined": "2026-09-14T07:45:42.377Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "auth.user",
-  "pk": 2,
-  "fields": {
-    "password": "pbkdf2_sha256$1200000$zbAFuxBTqp6Ttm0XR44Re2$tOCyjGlOR1ZvTg+aWVrRsm9z8WxHjsrJIjZve/Hng2E=",
-    "last_login": "2026-09-20T16:56:43.868Z",
-    "is_superuser": false,
-    "username": "ivan123",
-    "first_name": "Иван",
-    "last_name": "",
-    "email": "",
-    "is_staff": false,
-    "is_active": true,
-    "date_joined": "2026-09-20T16:36:21.694Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "auth.user",
-  "pk": 3,
-  "fields": {
-    "password": "pbkdf2_sha256$1200000$lyyRQUU15YCBfYhDqhvxvc$N5ArN6nombICrnXZYzyD9fN17clHzxgJAW78B9AUunU=",
-    "last_login": "2026-09-20T17:00:32.858Z",
-    "is_superuser": false,
-    "username": "anton123",
-    "first_name": "Антон",
-    "last_name": "",
-    "email": "",
-    "is_staff": false,
-    "is_active": true,
-    "date_joined": "2026-09-20T17:00:30.904Z",
-    "groups": [],
-    "user_permissions": []
-  }
-},
-{
-  "model": "catalog.category",
-  "pk": 1,
-  "fields": {
-    "name": "обувь",
-    "slug": "shoes",
-    "icon": "categories/icons/sample-city-park-400x300.jpg",
-    "parent": null
-  }
-},
-{
-  "model": "catalog.category",
-  "pk": 2,
-  "fields": {
-    "name": "Спортивная обувь",
-    "slug": "sport-shoes",
-    "icon": "categories/icons/sample-city-park-400x300_leKKQjE.jpg",
-    "parent": 1
-  }
-},
-{
-  "model": "catalog.tag",
-  "pk": 1,
-  "fields": {
-    "name": "аммортизация"
-  }
-},
-{
-  "model": "catalog.tag",
-  "pk": 2,
-  "fields": {
-    "name": "легкий вес"
-  }
-},
-{
-  "model": "catalog.tag",
-  "pk": 3,
-  "fields": {
-    "name": "дышащяя  сетка"
-  }
-},
-{
-  "model": "catalog.product",
-  "pk": 1,
-  "fields": {
-    "category": 2,
-    "price": "100.00",
-    "count": 150,
-    "date": "2026-09-14T10:18:59.668Z",
-    "title": "nike",
-    "description": "Легендарыные кроссовки для бега  и активного образа жизни с технологией амортизации Air",
-    "full_description": "Кроссовки сочетают в  себе культовый дизайт и передовые технологии. Идеально подходят для интесивных трнировок.",
-    "free_delivery": false,
-    "rating": "5.00",
-    "tags": [
-      1
-    ]
-  }
-},
-{
-  "model": "catalog.product",
-  "pk": 2,
-  "fields": {
-    "category": 2,
-    "price": "80.00",
-    "count": 80,
-    "date": "2026-09-14T10:21:52.657Z",
-    "title": "reebok",
-    "description": "Хорошие кроссовки",
-    "full_description": "",
-    "free_delivery": false,
-    "rating": "5.00",
-    "tags": []
-  }
-},
-{
-  "model": "catalog.product",
-  "pk": 3,
-  "fields": {
-    "category": 2,
-    "price": "120.00",
-    "count": 120,
-    "date": "2026-09-14T10:22:33.476Z",
-    "title": "puma",
-    "description": "",
-    "full_description": "",
-    "free_delivery": false,
-    "rating": "4.50",
-    "tags": []
-  }
-},
-{
-  "model": "catalog.product",
-  "pk": 4,
-  "fields": {
-    "category": 2,
-    "price": "50.00",
-    "count": 9,
-    "date": "2026-09-14T10:25:08.380Z",
-    "title": "soucony",
-    "description": "Премиальные беговыве кроссовки",
-    "full_description": "Обувь от культового бегового бренда. Уникальная технологичная подошва распределяет нагрузку на стопу, предотвращея усталость.",
-    "free_delivery": false,
-    "rating": "5.00",
-    "tags": [
-      2
-    ]
-  }
-},
-{
-  "model": "catalog.product",
-  "pk": 5,
-  "fields": {
-    "category": 2,
-    "price": "25.00",
-    "count": 5,
-    "date": "2026-09-14T10:26:19.903Z",
-    "title": "new balance",
-    "description": "",
-    "full_description": "",
-    "free_delivery": false,
-    "rating": "4.00",
-    "tags": []
-  }
-},
-{
-  "model": "catalog.productimage",
-  "pk": 1,
-  "fields": {
-    "product": 1,
-    "image": "products/nike_b9DeBGz.jpg"
-  }
-},
-{
-  "model": "catalog.productimage",
-  "pk": 2,
-  "fields": {
-    "product": 2,
-    "image": "products/reebok.jpg"
-  }
-},
-{
-  "model": "catalog.productimage",
-  "pk": 3,
-  "fields": {
-    "product": 3,
-    "image": "products/puma_9sjsfEY.jpeg"
-  }
-},
-{
-  "model": "catalog.productimage",
-  "pk": 4,
-  "fields": {
-    "product": 4,
-    "image": "products/soucony.jpg"
-  }
-},
-{
-  "model": "catalog.productimage",
-  "pk": 5,
-  "fields": {
-    "product": 5,
-    "image": "products/new_balance.jpg"
-  }
-},
-{
-  "model": "catalog.review",
-  "pk": 1,
-  "fields": {
-    "product": 4,
-    "user": 1,
-    "text": "Отличные кроссовки , рекомендую , беру второй раз",
-    "rating": 5,
-    "created_at": "2026-09-14T10:30:45.498Z"
-  }
-},
-{
-  "model": "catalog.review",
-  "pk": 2,
-  "fields": {
-    "product": 1,
-    "user": 1,
-    "text": "Очень удобные кроссовки, использую для бега в парке , всем рекомендую",
-    "rating": 5,
-    "created_at": "2026-09-27T07:02:31.576Z"
-  }
-},
-{
-  "model": "catalog.sale",
-  "pk": 1,
-  "fields": {
-    "product": 1,
-    "sale_price": "70.00",
-    "date_from": "2026-10-01",
-    "date_to": "2027-02-01"
-  }
-},
-{
-  "model": "basket.basket",
-  "pk": 3,
-  "fields": {
-    "user": 1,
-    "session_key": null
-  }
-},
-{
-  "model": "basket.basket",
-  "pk": 4,
-  "fields": {
-    "user": 3,
-    "session_key": null
-  }
-},
-{
-  "model": "basket.basketitem",
-  "pk": 16,
-  "fields": {
-    "basket": 4,
-    "product": 4,
-    "quantity": 1
-  }
-},
-{
-  "model": "basket.basketitem",
-  "pk": 19,
-  "fields": {
-    "basket": 3,
-    "product": 3,
-    "quantity": 2
-  }
-},
-{
-  "model": "basket.basketitem",
-  "pk": 22,
-  "fields": {
-    "basket": 3,
-    "product": 1,
-    "quantity": 2
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 8,
-  "fields": {
-    "created_at": "2026-09-20T16:00:06.071Z",
-    "full_name": null,
-    "email": null,
-    "phone": null,
-    "delivery_type": null,
-    "payment_type": null,
-    "city": null,
-    "address": null,
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 9,
-  "fields": {
-    "created_at": "2026-09-20T16:35:16.112Z",
-    "full_name": null,
-    "email": null,
-    "phone": null,
-    "delivery_type": null,
-    "payment_type": null,
-    "city": null,
-    "address": null,
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 10,
-  "fields": {
-    "created_at": "2026-09-20T16:59:18.559Z",
-    "full_name": null,
-    "email": null,
-    "phone": null,
-    "delivery_type": null,
-    "payment_type": null,
-    "city": null,
-    "address": null,
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 11,
-  "fields": {
-    "created_at": "2026-09-21T06:59:56.252Z",
-    "full_name": "Иванов Антон",
-    "email": "catman0533@gmail.com",
-    "phone": "+7 965 331 41 86",
-    "delivery_type": "ordinary",
-    "payment_type": "online",
-    "city": "Москва",
-    "address": "ул Липецкая д4 к1 кв 102",
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 12,
-  "fields": {
-    "created_at": "2026-09-21T10:54:14.656Z",
-    "full_name": null,
-    "email": null,
-    "phone": null,
-    "delivery_type": null,
-    "payment_type": null,
-    "city": null,
-    "address": null,
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 13,
-  "fields": {
-    "created_at": "2026-09-21T10:58:43.453Z",
-    "full_name": null,
-    "email": null,
-    "phone": null,
-    "delivery_type": null,
-    "payment_type": null,
-    "city": null,
-    "address": null,
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 14,
-  "fields": {
-    "created_at": "2026-09-21T11:01:49.143Z",
-    "full_name": "Иванов Антон",
-    "email": "catman0533@gmail.com",
-    "phone": "+7 965 331 41 86",
-    "delivery_type": "ordinary",
-    "payment_type": "online",
-    "city": "Москва",
-    "address": "ул Липецкая д4 к1 кв 102",
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 15,
-  "fields": {
-    "created_at": "2026-09-21T11:22:35.436Z",
-    "full_name": null,
-    "email": null,
-    "phone": null,
-    "delivery_type": null,
-    "payment_type": null,
-    "city": null,
-    "address": null,
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 16,
-  "fields": {
-    "created_at": "2026-09-29T17:19:32.997Z",
-    "full_name": "Васильев Юрий",
-    "email": "catman0533@gmail.com",
-    "phone": "+7 965 331 41 86",
-    "delivery_type": "ordinary",
-    "payment_type": "online",
-    "city": "Москва",
-    "address": "ул Липецкая д4 к1 кв102",
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 17,
-  "fields": {
-    "created_at": "2026-09-29T18:35:48.171Z",
-    "full_name": "Васильев Юрий",
-    "email": "catman0533@gmail.com",
-    "phone": "+7 965 331 41 86",
-    "delivery_type": "ordinary",
-    "payment_type": "online",
-    "city": "Москва",
-    "address": "ул Липецкая д4 к1 кв102",
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 18,
-  "fields": {
-    "created_at": "2026-09-30T17:16:53.705Z",
-    "full_name": "Васильев Юрий",
-    "email": "catman0533@gmail.com",
-    "phone": "+7 965 331 41 86",
-    "delivery_type": "ordinary",
-    "payment_type": "online",
-    "city": "Москва",
-    "address": "ул Липецкая д4 к1 кв 102",
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.order",
-  "pk": 19,
-  "fields": {
-    "created_at": "2026-09-30T18:07:04.710Z",
-    "full_name": "Васильев Юрий",
-    "email": "catman0533@gmail.com",
-    "phone": "+7 965 331 41 86",
-    "delivery_type": "ordinary",
-    "payment_type": "online",
-    "city": "Москва",
-    "address": "ул Липецкая д4 к1 кв 102",
-    "total_cost": "0.00",
-    "status": "accepted"
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 13,
-  "fields": {
-    "order": 8,
-    "product": 1,
-    "count": 1
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 14,
-  "fields": {
-    "order": 9,
-    "product": 4,
-    "count": 1
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 15,
-  "fields": {
-    "order": 10,
-    "product": 2,
-    "count": 1
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 16,
-  "fields": {
-    "order": 11,
-    "product": 2,
-    "count": 1
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 17,
-  "fields": {
-    "order": 12,
-    "product": 4,
-    "count": 1
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 18,
-  "fields": {
-    "order": 13,
-    "product": 4,
-    "count": 1
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 19,
-  "fields": {
-    "order": 14,
-    "product": 4,
-    "count": 1
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 20,
-  "fields": {
-    "order": 15,
-    "product": 4,
-    "count": 1
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 21,
-  "fields": {
-    "order": 16,
-    "product": 4,
-    "count": 2
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 22,
-  "fields": {
-    "order": 17,
-    "product": 1,
-    "count": 2
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 23,
-  "fields": {
-    "order": 18,
-    "product": 1,
-    "count": 2
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 24,
-  "fields": {
-    "order": 19,
-    "product": 3,
-    "count": 2
-  }
-},
-{
-  "model": "orders.orderproduct",
-  "pk": 25,
-  "fields": {
-    "order": 19,
-    "product": 1,
-    "count": 2
-  }
-}
 ]

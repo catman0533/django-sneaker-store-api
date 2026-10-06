@@ -1,6 +1,7 @@
 from rest_framework import serializers
+
 from .models import Order, OrderProduct
-from catalog.serializers import ProductSerializer
+
 
 class OrderProductSerializer(serializers.ModelSerializer):
     id = serializers.IntegerField(source='product.id')
@@ -15,6 +16,7 @@ class OrderProductSerializer(serializers.ModelSerializer):
 
     def get_images(self, obj):
         return [{"src": img.image.url, "alt": "image"} for img in obj.product.images.all()]
+
 
 class OrderSerializer(serializers.ModelSerializer):
     # CamelCase поля для фронтенда

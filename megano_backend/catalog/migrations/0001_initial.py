@@ -6,7 +6,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -31,8 +30,11 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('name', models.CharField(default='', max_length=100)),
                 ('slug', models.SlugField(default='', unique=True, verbose_name='URL-метка')),
-                ('icon', models.ImageField(blank=True, null=True, upload_to='categories/icons/', verbose_name='Иконка')),
-                ('parent', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='subcategories', to='catalog.category', verbose_name='Родительская категория')),
+                ('icon',
+                 models.ImageField(blank=True, null=True, upload_to='categories/icons/', verbose_name='Иконка')),
+                ('parent', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE,
+                                             related_name='subcategories', to='catalog.category',
+                                             verbose_name='Родительская категория')),
             ],
             options={
                 'verbose_name': 'Категория',
@@ -51,8 +53,10 @@ class Migration(migrations.Migration):
                 ('full_description', models.TextField(blank=True, verbose_name='Полное описание')),
                 ('free_delivery', models.BooleanField(default=False, verbose_name='Бесплатная доставка')),
                 ('rating', models.DecimalField(decimal_places=2, default=0.0, max_digits=3, verbose_name='Рейтинг')),
-                ('category', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='products', to='catalog.category', verbose_name='Категория')),
-                ('tags', models.ManyToManyField(blank=True, related_name='products', to='catalog.tag', verbose_name='Теги')),
+                ('category', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='products',
+                                               to='catalog.category', verbose_name='Категория')),
+                ('tags',
+                 models.ManyToManyField(blank=True, related_name='products', to='catalog.tag', verbose_name='Теги')),
             ],
             options={
                 'verbose_name': 'Товар',
@@ -64,7 +68,8 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('is_active', models.BooleanField(default=True, verbose_name='Активен')),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='banners', to='catalog.product', verbose_name='Товар')),
+                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='banners',
+                                              to='catalog.product', verbose_name='Товар')),
             ],
             options={
                 'verbose_name': 'Баннер',
@@ -76,7 +81,8 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('image', models.ImageField(upload_to='products/', verbose_name='Изображение')),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='images', to='catalog.product', verbose_name='Товар')),
+                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='images',
+                                              to='catalog.product', verbose_name='Товар')),
             ],
             options={
                 'verbose_name': 'Изображение товара',
@@ -90,8 +96,10 @@ class Migration(migrations.Migration):
                 ('text', models.TextField(verbose_name='Текст отзыва')),
                 ('rating', models.PositiveSmallIntegerField(verbose_name='Оценка')),
                 ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reviews', to='catalog.product')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reviews', to=settings.AUTH_USER_MODEL)),
+                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reviews',
+                                              to='catalog.product')),
+                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='reviews',
+                                           to=settings.AUTH_USER_MODEL)),
             ],
             options={
                 'verbose_name': 'Отзыв',
@@ -105,7 +113,8 @@ class Migration(migrations.Migration):
                 ('sale_price', models.DecimalField(decimal_places=2, max_digits=10, verbose_name='Цена по акции')),
                 ('date_from', models.DateField(blank=True, null=True, verbose_name='Дата начала')),
                 ('date_to', models.DateField(blank=True, null=True, verbose_name='Дата окончания')),
-                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='sales', to='catalog.product', verbose_name='Товар')),
+                ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='sales',
+                                              to='catalog.product', verbose_name='Товар')),
             ],
             options={
                 'verbose_name': 'Скидка',

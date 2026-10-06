@@ -1,14 +1,14 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from rest_framework import status
-from django.shortcuts import render
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
-from .services import BasketService
 from .serializers import (
     BasketItemSerializer,
     BasketAddSerializer,
     BasketDeleteSerializer
 )
+from .services import BasketService
+
 
 class BasketView(APIView):
     # Вспомогательный метод, чтобы не дублировать код возврата корзины 3 раза
@@ -44,7 +44,3 @@ class BasketView(APIView):
             request.data.get('count')
         )
         return self._get_basket_response(request)
-
-
-
-
