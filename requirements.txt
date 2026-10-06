@@ -1,0 +1,14 @@
+asgiref==3.11.1
+Django==6.0.6
+django-filter==25.2
+django-stubs==6.0.6
+django-stubs-ext==6.0.6
+djangorestframework==3.17.1
+djangorestframework-stubs==3.17.0
+factory_boy==3.3.3
+Faker==40.28.1
+pillow==12.3.0
+setuptools==82.0.1
+sqlparse==0.5.5
+types-PyYAML==6.0.12.20260518
+typing_extensions==4.16.0
