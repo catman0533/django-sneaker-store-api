@@ -86,6 +86,20 @@ class Review(models.Model):
     def __str__(self):
         return f'{self.user.username} -> {self.product.title}'
 
+    #
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)  # Сначала сохраняем сам отзыв в базу
+
+        # Находим все отзывы, которые привязаны к ЭТОМУ ЖЕ товару
+        reviews = Review.objects.filter(product=self.product)
+
+        # Считаем среднее арифметическое всех оценок товара
+        total_rating = sum([r.rating for r in reviews]) / reviews.count()
+
+        # Записываем посчитанный рейтинг в поле товара и сохраняем его
+        self.product.rating = round(total_rating, 1)
+        self.product.save()
+
 
 class Sale(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='sales', verbose_name='Товар')
