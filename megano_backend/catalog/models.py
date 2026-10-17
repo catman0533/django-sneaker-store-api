@@ -68,9 +68,6 @@ class ProductImage(models.Model):
         return f"Изображение для {self.product.title}"
 
 
-# from django.db import models
-# from django.contrib.auth.models import User
-# from .models import Product  # Убедись, что Product импортируется правильно
 
 class Review(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='reviews')

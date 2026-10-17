@@ -1,24 +1,20 @@
 from django.utils import timezone
 # from rest_framework.filters import OrderingFilter
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import generics
+from rest_framework import generics, viewsets, permissions
 from rest_framework.filters import OrderingFilter
 from rest_framework.pagination import PageNumberPagination
 
 from .filters import ProductFilter  # Ваш новый фильтр
-from .models import Category, Product, Sale, Banner
+from .models import Category, Product, Sale, Banner, Review
 from .pagination import CatalogPagination
 from .serializers import (
     CategorySerializer, ProductSerializer,
-    SaleSerializer, BannerSerializer
+    SaleSerializer, BannerSerializer, ReviewSerializer
 )
 
 
-# Пагинация для каталога
-# class StandardResultsSetPagination(PageNumberPagination):
-#    page_size = 10
-#    page_size_query_param = 'limit'
-#    max_page_size = 100
+
 
 # GET /categories
 class CategoryListView(generics.ListAPIView):
@@ -82,10 +78,6 @@ class ProductDetailView(generics.RetrieveAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
 
-
-from rest_framework import viewsets, permissions
-from .models import Review
-from .serializers import ReviewSerializer
 
 
 class ReviewViewSet(viewsets.ModelViewSet):
