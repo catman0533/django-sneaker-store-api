@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'user_auth',
     'basket',
     'orders',
+    # Добавляем в самый конец:
+    'django_cleanup',
 ]
 
 MIDDLEWARE = [
