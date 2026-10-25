@@ -2,6 +2,7 @@ asgiref==3.11.1
 diploma-frontend @ file:///home/db/PycharmProjects/django_diploma_shop/python_django_diploma/diploma-frontend/dist/diploma_frontend-0.6.tar.gz#sha256=e92b9edcfabf9a6007d8270548fa0bd37db1ec45756d5ef2a91267aee088acac
 Django==6.0.6
 django-cleanup==9.0.0
+django-debug-toolbar==8.0.0
 django-filter==25.2
 django-stubs==6.0.6
 django-stubs-ext==6.0.6

@@ -8,38 +8,35 @@ class BasketService:
 
     @staticmethod
     def get_basket(user, session):
-        # Возвращает список товаров в корзин
         if user.is_authenticated:
+            # ИСПРАВЛЕНО: добавлена категория, теги и отзывы
             return BasketItem.objects.filter(
                 basket__user=user
             ).select_related(
-                'product'
+                'product', 'product__category'
             ).prefetch_related(
-                'product__images'
+                'product__images', 'product__tags', 'product__reviews'
             )
-        # Обработка гостевой корзины из сесси
+
         basket_session = session.get('basket', {})
         items = []
 
         if not basket_session:
             return items
 
-        # Получаем все продукты из БД одним запросом по списку ID из сесси
         product_ids = [int(p_id) for p_id in basket_session.keys()]
 
+        # ИСПРАВЛЕНО: добавлены теги и отзывы для товаров из сессии
         products = Product.objects.filter(
             id__in=product_ids
         ).select_related(
             'category'
         ).prefetch_related(
-            'images'
+            'images', 'tags', 'reviews'
         )
 
-        # Делаем словарь {id: объект_продукта} для быстрого поиска в цикл
         products_dict = {p.id: p for p in products}
 
-        # Превращаем данные из сессии в "виртуальные" объекты BasketItem.
-        # Это нужно, чтобы шаблоны/API работали с гостями так же, как с авторизованными
         for p_id, qty in basket_session.items():
             product = products_dict.get(int(p_id))
             if product:
@@ -47,6 +44,7 @@ class BasketService:
                 items.append(item)
 
         return items
+
 
     @staticmethod
     def add_item(user, session, product_id, quantity):

@@ -29,4 +29,13 @@ urlpatterns = [
 ]
 # Это позволит Django "раздавать" картинки во время разработки
 if settings.DEBUG:
+    import debug_toolbar
+
+    # Добавляем маршруты для Debug Toolbar
+    urlpatterns += [
+        path('__debug__/', include(debug_toolbar.urls)),
+    ]
+
+    # Оставляем вашу раздачу медиафайлов
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
