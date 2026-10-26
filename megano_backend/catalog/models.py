@@ -1,8 +1,7 @@
-
-from django.db import models
 from django.contrib.auth.models import User
-from django.core.validators import MinValueValidator, MaxValueValidator
-#from .models import Product
+from django.db import models
+
+
 
 
 class Category(models.Model):
@@ -24,6 +23,8 @@ class Category(models.Model):
 
     def __str__(self):
         return self.name
+
+
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True, verbose_name='Тег')
 
@@ -33,6 +34,7 @@ class Tag(models.Model):
 
     def __str__(self):
         return self.name
+
 
 class Product(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='products', verbose_name='Категория')
@@ -53,6 +55,7 @@ class Product(models.Model):
     def __str__(self):
         return self.title
 
+
 class ProductImage(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='images', verbose_name='Товар')
     image = models.ImageField(upload_to='products/', verbose_name='Изображение')
@@ -64,15 +67,13 @@ class ProductImage(models.Model):
     def __str__(self):
         return f"Изображение для {self.product.title}"
 
-#from django.db import models
-#from django.contrib.auth.models import User
-#from .models import Product  # Убедись, что Product импортируется правильно
+
 
 class Review(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='reviews')
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='reviews')
     text = models.TextField(verbose_name='Текст отзыва')
-    rating = models.PositiveSmallIntegerField(verbose_name='Оценка') # Число от 1 до 5
+    rating = models.PositiveSmallIntegerField(verbose_name='Оценка')  # Число от 1 до 5
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
 
     class Meta:
@@ -81,6 +82,20 @@ class Review(models.Model):
 
     def __str__(self):
         return f'{self.user.username} -> {self.product.title}'
+
+    #
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)  # Сначала сохраняем сам отзыв в базу
+
+        # Находим все отзывы, которые привязаны к ЭТОМУ ЖЕ товару
+        reviews = Review.objects.filter(product=self.product)
+
+        # Считаем среднее арифметическое всех оценок товара
+        total_rating = sum([r.rating for r in reviews]) / reviews.count()
+
+        # Записываем посчитанный рейтинг в поле товара и сохраняем его
+        self.product.rating = round(total_rating, 1)
+        self.product.save()
 
 
 class Sale(models.Model):

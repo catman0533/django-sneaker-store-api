@@ -1,5 +1,7 @@
 from django.contrib import admin
+
 from .models import BasketItem, Basket
+
 
 @admin.register(Basket)
 class BasketAdmin(admin.ModelAdmin):
@@ -8,13 +10,14 @@ class BasketAdmin(admin.ModelAdmin):
 
     # 2. Поиск: позволит искать корзину по email/имени пользователя или по session_key
     # Это критично, когда в базе будет > 100 корзин
-    #search_fields = ('user__username', 'user__email', 'session_key')
+    # search_fields = ('user__username', 'user__email', 'session_key')
 
     # 3. Фильтр: позволяет быстро отсеять корзины по дате
-    #list_filter = ('created_at',)
+    # list_filter = ('created_at',)
 
     # 4. (Опционально) Если вы хотите видеть товары прямо в корзине
     # inlines = [BasketItemInline]
+
 
 @admin.register(BasketItem)
 class BasketItemAdmin(admin.ModelAdmin):

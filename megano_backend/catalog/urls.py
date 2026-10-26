@@ -1,4 +1,5 @@
 from django.urls import path
+
 from .views import (
     CategoryListView,
     CatalogListView,
@@ -23,7 +24,7 @@ urlpatterns = [
 
     # Отзывы к товару (добавлен слеш в конце reviews/)
     path('product/<int:product_id>/reviews', ReviewViewSet.as_view({
-        'get': 'list',    # GET запрос вернет список отзывов
+        'get': 'list',  # GET запрос вернет список отзывов
         'post': 'create'  # POST запрос создаст новый отзыв
     }), name='product-reviews'),
 ]
