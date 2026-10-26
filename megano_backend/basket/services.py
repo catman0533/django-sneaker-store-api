@@ -109,6 +109,17 @@ class BasketService:
 
         return {"status": "success"}
 
+    @staticmethod
+    def clear_basket(user, session):
+        # Полностью очищает корзину после успешной оплаты
+        if user.is_authenticated:
+            Basket.objects.filter(user=user).delete()
+        else:
+            if 'basket' in session:
+                del session['basket']
+                session.modified = True
+
+
 
 # Функция вынесена ИЗ класса, чтобы импорты работали корректно
 def merge_guest_basket_to_user(user, session):
