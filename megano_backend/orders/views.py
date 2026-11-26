@@ -2,6 +2,7 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from django.shortcuts import get_object_or_404
+from basket.services import BasketService
 
 from catalog.models import Product
 from .models import Order, OrderProduct
@@ -73,5 +74,8 @@ class Payment(APIView):
 
         order.status = 'accepted'
         order.save()
+
+        # Очищаем корзину после успешной оплаты
+        BasketService.clear_basket(request.user, request.session)
 
         return Response(status=status.HTTP_200_OK)
